@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Packs } from "@/components/packs";
 import { PageHead } from "@/components/page-head";
 import { QuoteBand } from "@/components/quote-band";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Wholesale and export",
-  description: "Bulk Himalayan pink salt, retail-ready packs, private-label packaging and export coordination from Lahore, Pakistan.",
-  alternates: { canonical: "/wholesale" },
-};
+export const metadata: Metadata = pageMeta(
+  "/wholesale",
+  "Wholesale and export of Himalayan pink salt",
+  "Bulk Himalayan pink salt, retail-ready packs, private-label packaging and export coordination from Lahore, Pakistan.",
+);
 
 const services = [
   ["Bulk supply", "Pink salt in the grain or piece size you specify, subject to capacity."],

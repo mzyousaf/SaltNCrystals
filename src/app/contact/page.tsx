@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/page-head";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contact Salt N Crystals. Email ${site.email} or call our Lahore office.`,
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta(
+  "/contact",
+  "Contact us",
+  `Contact Salt N Crystals in Lahore, Pakistan for Himalayan pink salt. Email ${site.email} or call ${site.phones[0].display}.`,
+);
 
 export default function Contact() {
   const phones = (label: string) => site.phones.filter((p) => p.label === label);

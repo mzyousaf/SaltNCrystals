@@ -8,6 +8,8 @@ import tiles from "@/images/tiles.jpg";
 export type Category = {
   slug: string;
   name: string;
+  /** Page title and description for search engines. */
+  seo: { title: string; description: string };
   summary: string;
   intro: string;
   image: StaticImageData;
@@ -20,6 +22,10 @@ export const categories: Category[] = [
   {
     slug: "edible-salt",
     name: "Edible salt",
+    seo: {
+      title: "Edible Himalayan pink salt",
+      description: "Fine, crushed and whole-crystal Himalayan pink salt from Lahore, Pakistan, in 400gm pouches, 200gm bottles, bulk or your own label.",
+    },
     summary: "Fine, crushed and whole-crystal pink salt, packed for the kitchen and the shelf.",
     intro:
       "Himalayan pink salt for cooking, seasoning and retail. Choose the grain, then choose how it is packed: our own branded packs, bulk, or your label.",
@@ -37,6 +43,10 @@ export const categories: Category[] = [
   {
     slug: "animal-licking-salt",
     name: "Animal licking salt",
+    seo: {
+      title: "Himalayan salt licks for animals",
+      description: "Solid Himalayan pink salt licks for livestock and horses, roped or loose, supplied from Lahore, Pakistan for wholesale and export.",
+    },
     summary: "Solid pink salt licks for livestock and horses.",
     intro:
       "Solid Himalayan salt that animals can lick as they need it, in the stable, the shed or the field.",
@@ -51,6 +61,10 @@ export const categories: Category[] = [
   {
     slug: "home-decor",
     name: "Home decor items",
+    seo: {
+      title: "Himalayan salt lamps and candle holders",
+      description: "Salt lamps and candle holders shaped from natural Himalayan pink salt, supplied from Lahore, Pakistan for retail, wholesale and export.",
+    },
     summary: "Salt lamps and candle holders with a warm amber glow.",
     intro:
       "Pieces shaped from natural pink salt. The colour and veining come from the rock, so no two are exactly alike.",
@@ -65,6 +79,10 @@ export const categories: Category[] = [
   {
     slug: "solid-rock-salt",
     name: "Solid salt rock",
+    seo: {
+      title: "Solid Himalayan rock salt",
+      description: "Natural Himalayan pink rock salt in large rocks and chunks for processing, carving, display or resale, supplied from Lahore, Pakistan.",
+    },
     summary: "Unprocessed chunks and boulders of natural pink rock salt.",
     intro:
       "Natural rock salt in solid pieces, for processing, carving, display or resale.",
@@ -79,6 +97,10 @@ export const categories: Category[] = [
   {
     slug: "salt-tiles",
     name: "Salt tiles",
+    seo: {
+      title: "Himalayan salt tiles and bricks",
+      description: "Himalayan pink salt tiles and bricks for feature walls, salt rooms and interiors, supplied from Lahore, Pakistan for wholesale and export.",
+    },
     summary: "Cut pink salt tiles and bricks for walls and interiors.",
     intro:
       "Pink salt cut into tiles and bricks for feature walls, salt rooms and interiors.",

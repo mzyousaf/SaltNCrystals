@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { Packs } from "@/components/packs";
 import { categories, getCategory } from "@/lib/categories";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 // Only the slugs below exist; anything else is a real 404.
 export const dynamicParams = false;
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const c = getCategory(slug);
   if (!c) return {};
-  return { title: c.name, description: c.summary, alternates: { canonical: `/products/${slug}` } };
+  return pageMeta(`/products/${slug}`, c.seo.title, c.seo.description);
 }
 
 export default async function CategoryPage({ params }: PageProps<"/products/[slug]">) {
@@ -26,6 +28,13 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "" },
+          { name: "Products", path: "/products" },
+          { name: c.name, path: `/products/${c.slug}` },
+        ])}
+      />
       <div>
         <div className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:pt-12">
           <div>

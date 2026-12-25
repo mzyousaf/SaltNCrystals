@@ -3,12 +3,13 @@ import Image from "next/image";
 import { PageHead } from "@/components/page-head";
 import { QuoteBand } from "@/components/quote-band";
 import tunnel from "@/images/tunnel.jpg";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Salt N Crystals is a sole proprietorship in Lahore, Pakistan, sourcing, processing, packaging and supplying Himalayan pink salt.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta(
+  "/about",
+  "About us",
+  "Salt N Crystals is a sole proprietorship in Lahore, Pakistan, sourcing, processing, packaging and supplying Himalayan pink salt.",
+);
 
 const values = [
   ["Quality", "Suitable raw material, proper processing and hygienic handling."],

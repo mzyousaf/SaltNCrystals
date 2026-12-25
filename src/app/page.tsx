@@ -1,13 +1,25 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { CategoryGrid } from "@/components/category-grid";
 import { Packs } from "@/components/packs";
 import { QuoteBand } from "@/components/quote-band";
 import hero from "@/images/hero.jpg";
+import { organizationJsonLd, pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+const homeTitle = `${site.name} | Himalayan pink salt from Pakistan`;
+
+export const metadata: Metadata = {
+  ...pageMeta("/", homeTitle, site.description),
+  title: { absolute: homeTitle },
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={organizationJsonLd} />
       <section className="relative">
         <div className="wrap pb-6 pt-12 lg:absolute lg:inset-x-0 lg:top-[3.4vw] lg:z-10 lg:py-0">
           <h1 className="max-w-[12ch] text-[clamp(2.5rem,4.2vw,6rem)] leading-[1.06]">Himalayan pink salt from Pakistan</h1>
