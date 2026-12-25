@@ -17,4 +17,4 @@ retouched out. The other photos are from Wikimedia Commons under CC BY-SA licenc
 `photoCredits` in `src/lib/site.ts` in step with them. To use your own photos, replace the files,
 keep the same names, and remove the matching credit.
 
-The enquiry form opens the visitor's email app; it does not send mail from a server.
+The contact page lists the company's email, phone numbers and address. There is no form.

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-export function QuoteBand({ product }: { product?: string }) {
+export function QuoteBand() {
   return (
     <section className="wrap band flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
       <div>
@@ -11,7 +11,7 @@ export function QuoteBand({ product }: { product?: string }) {
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-        <Link href={product ? `/contact?product=${product}` : "/contact"} className="btn">Request a quote</Link>
+        <Link href="/contact" className="btn">Contact us</Link>
         <a href={`mailto:${site.email}`} className="link">{site.email}</a>
       </div>
     </section>
