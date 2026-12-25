@@ -13,8 +13,9 @@ npm run dev
 
 `hero.jpg`, `edible.jpg`, `pouch.webp`, `jar.webp` and the logos come from the company's own
 artwork, enlarged with Real-ESRGAN. Mobile numbers that were garbled in the pouch artwork were
-retouched out. The other photos are from Wikimedia Commons under CC BY-SA licences: keep
-`photoCredits` in `src/lib/site.ts` in step with them. To use your own photos, replace the files,
-keep the same names, and remove the matching credit.
+retouched out. `tiles.jpg` is from picjumbo and needs
+no credit. The lick, decor, rock and mine photos are from Wikimedia Commons under CC BY-SA
+licences, so each has a credit line under it. To use your own photos, replace the files, keep the
+same names, and remove the matching `credit`.
 
 The contact page lists the company's email, phone numbers and address. There is no form.

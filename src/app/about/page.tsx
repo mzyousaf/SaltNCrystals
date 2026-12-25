@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHead } from "@/components/page-head";
+import { PhotoCredit } from "@/components/photo-credit";
 import { QuoteBand } from "@/components/quote-band";
 import tunnel from "@/images/tunnel.jpg";
 import { pageMeta } from "@/lib/seo";
+
+const tunnelCredit = {
+  author: "Shikari7",
+  source: "https://commons.wikimedia.org/wiki/File:Khewra_Salt_Mine_-_Crystal_Deposits_on_the_mine_walls.jpg",
+  license: "CC BY-SA 3.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+};
 
 export const metadata: Metadata = pageMeta(
   "/about",
@@ -26,7 +34,10 @@ export default function About() {
       </PageHead>
       <div className="wrap">
         <Image src={tunnel} alt="Lit walkway through the Khewra salt mine in Punjab, Pakistan" preload placeholder="blur" sizes="(min-width: 1280px) 1184px, 100vw" className="aspect-[16/9] w-full rounded-[4px] object-cover lg:aspect-[21/9]" />
-        <p className="mt-3 text-sm">Khewra salt mine, Punjab, Pakistan</p>
+        <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 text-sm">
+          <span>Khewra salt mine, Punjab, Pakistan</span>
+          <PhotoCredit credit={tunnelCredit} />
+        </p>
       </div>
       <div className="wrap band grid gap-12 md:grid-cols-2 md:gap-20">
         <section>

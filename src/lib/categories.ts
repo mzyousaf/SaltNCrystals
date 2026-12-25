@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import type { Credit } from "@/components/photo-credit";
 import edible from "@/images/edible.jpg";
 import licks from "@/images/licks.jpg";
 import decor from "@/images/decor.jpg";
@@ -14,6 +15,7 @@ export type Category = {
   intro: string;
   image: StaticImageData;
   alt: string;
+  credit?: Credit;
   options: { name: string; detail: string }[];
   enquiry: string[];
 };
@@ -52,6 +54,12 @@ export const categories: Category[] = [
       "Solid Himalayan salt that animals can lick as they need it, in the stable, the shed or the field.",
     image: licks,
     alt: "Pile of pink salt licks, each drilled through the middle",
+    credit: {
+      author: "Danishmaqbool",
+      source: "https://commons.wikimedia.org/wiki/File:Animal_Salt_Licks.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     options: [
       { name: "Rope-hung licks", detail: "Drilled and roped so they can hang at the right height." },
       { name: "Loose licks", detail: "Solid pieces to place in a trough or holder." },
@@ -70,6 +78,12 @@ export const categories: Category[] = [
       "Pieces shaped from natural pink salt. The colour and veining come from the rock, so no two are exactly alike.",
     image: decor,
     alt: "Heart-shaped pink salt candle holder with a lit tealight",
+    credit: {
+      author: "Olga Ernst",
+      source: "https://commons.wikimedia.org/wiki/File:Heart-shaped_tea-light_candle_holder,_Himalayan_salt.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     options: [
       { name: "Salt lamps", detail: "Natural salt on a wooden base, lit from inside." },
       { name: "Candle holders", detail: "Salt pieces hollowed to hold a tealight." },
@@ -88,6 +102,12 @@ export const categories: Category[] = [
       "Natural rock salt in solid pieces, for processing, carving, display or resale.",
     image: rock,
     alt: "Piece of raw Himalayan rock salt on a white background",
+    credit: {
+      author: "© Kameraprojekt Graz 2015 / Wikimedia Commons",
+      source: "https://commons.wikimedia.org/wiki/File:15-08-09_193839_M%3DC_Salz.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     options: [
       { name: "Large rocks", detail: "Solid pieces for carving, cutting or display." },
       { name: "Chunks", detail: "Smaller broken pieces supplied by weight." },
@@ -105,7 +125,7 @@ export const categories: Category[] = [
     intro:
       "Pink salt cut into tiles and bricks for feature walls, salt rooms and interiors.",
     image: tiles,
-    alt: "Wall of salt bricks lit from behind",
+    alt: "Wall of square pink salt tiles lit from behind",
     options: [
       { name: "Tiles", detail: "Flat pieces cut to size." },
       { name: "Bricks", detail: "Thicker blocks for building up a wall." },
