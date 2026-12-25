@@ -32,7 +32,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
             <Link href="/products" className="link">All products</Link>
             <h1 className="h-page mt-6">{c.name}</h1>
             <p className="mt-6 max-w-[46ch] text-lg">{c.intro}</p>
-            <Link href={`/contact?product=${c.slug}`} className="btn mt-8">Request a quote</Link>
+            <Link href="/contact" className="btn mt-8">Contact us</Link>
           </div>
           <Image src={c.image} alt={c.alt} preload placeholder="blur" sizes="(min-width: 1024px) 54vw, 100vw" className="aspect-[6/5] w-full rounded-[4px] object-cover" />
         </div>

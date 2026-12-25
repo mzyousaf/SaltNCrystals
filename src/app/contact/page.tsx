@@ -1,45 +1,41 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHead } from "@/components/page-head";
-import { categories } from "@/lib/categories";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Request a quote from Salt N Crystals. Email ${site.email} or call our Lahore office.`,
+  description: `Contact Salt N Crystals. Email ${site.email} or call our Lahore office.`,
   alternates: { canonical: "/contact" },
 };
 
 export default function Contact() {
+  const phones = (label: string) => site.phones.filter((p) => p.label === label);
+
   return (
     <>
-      <PageHead title="Request a quote">
-        Tell us the product, quantity and destination. You can also email or call us directly.
+      <PageHead title="Contact us">
+        Email or call us with the product, quantity and destination, and we’ll confirm the details for your order.
       </PageHead>
-      <div className="wrap grid gap-16 pb-20 pt-4 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
-        <Suspense fallback={<div className="min-h-[36rem]" />}>
-          <EnquiryForm products={categories.map(({ slug, name }) => ({ slug, name }))} />
-        </Suspense>
-        <address className="space-y-7 self-start not-italic">
+      <address className="wrap pb-24 pt-4 not-italic">
+        <dl className="max-w-4xl border-b border-line text-lg [&>div]:grid [&>div]:gap-2 [&>div]:border-t [&>div]:border-line [&>div]:py-7 sm:[&>div]:grid-cols-[12rem_1fr] [&_dt]:font-semibold [&_dt]:text-navy">
           <div>
-            <h2 className="text-lg">Email</h2>
-            <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
+            <dt>Email</dt>
+            <dd><a className="link" href={`mailto:${site.email}`}>{site.email}</a></dd>
           </div>
           {["Telephone", "Mobile"].map((label) => (
             <div key={label}>
-              <h2 className="text-lg">{label}</h2>
-              {site.phones.filter((p) => p.label === label).map((p) => (
-                <p key={p.href}><a className="link" href={p.href}>{p.display}</a></p>
-              ))}
+              <dt>{label}</dt>
+              <dd className="flex flex-col items-start gap-3">
+                {phones(label).map((p) => <a key={p.href} className="link" href={p.href}>{p.display}</a>)}
+              </dd>
             </div>
           ))}
           <div>
-            <h2 className="text-lg">Address</h2>
-            <p className="max-w-[24ch]">{site.address}</p>
+            <dt>Address</dt>
+            <dd>{site.address}</dd>
           </div>
-        </address>
-      </div>
+        </dl>
+      </address>
     </>
   );
 }

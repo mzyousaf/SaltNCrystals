@@ -7,6 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import logo from "@/images/logo.png";
 import { nav } from "@/lib/site";
 
+// Contact has its own button in the header.
+const links = nav.filter((n) => n.href !== "/contact");
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -48,7 +51,7 @@ export function Header() {
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-9">{links}</ul>
         </nav>
-        <Link href="/contact" className="btn hidden min-h-11! lg:inline-flex">Request a quote</Link>
+        <Link href="/contact" className="btn hidden min-h-11! lg:inline-flex">Contact us</Link>
         <button
           ref={toggle}
           type="button"
@@ -63,7 +66,7 @@ export function Header() {
       <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-line bg-white lg:hidden">
         <ul className="wrap py-4 text-lg">{links}</ul>
         <div className="wrap pb-6">
-          <Link href="/contact" onClick={() => setOpen(false)} className="btn w-full">Request a quote</Link>
+          <Link href="/contact" onClick={() => setOpen(false)} className="btn w-full">Contact us</Link>
         </div>
       </nav>
     </header>
