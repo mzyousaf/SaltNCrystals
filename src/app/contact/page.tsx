@@ -26,10 +26,12 @@ export default function Contact() {
             <h2 className="text-2xl">Email</h2>
             <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
-          {site.phones.map((p) => (
-            <div key={p.href}>
-              <h2 className="text-2xl">{p.label}</h2>
-              <a className="link" href={p.href}>{p.display}</a>
+          {["Telephone", "Mobile"].map((label) => (
+            <div key={label}>
+              <h2 className="text-2xl">{label}</h2>
+              {site.phones.filter((p) => p.label === label).map((p) => (
+                <p key={p.href}><a className="link" href={p.href}>{p.display}</a></p>
+              ))}
             </div>
           ))}
           <div>
