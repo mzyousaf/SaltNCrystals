@@ -7,9 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import logo from "@/images/logo.png";
 import { nav } from "@/lib/site";
 
-// Contact has its own button in the header.
-const links = nav.filter((n) => n.href !== "/contact");
-
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -26,7 +23,8 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const links = nav.map(({ href, label }) => {
+  // Contact has its own button in the header.
+  const links = nav.filter((n) => n.href !== "/contact").map(({ href, label }) => {
     const active = pathname === href || pathname.startsWith(`${href}/`);
     return (
       <li key={href}>
