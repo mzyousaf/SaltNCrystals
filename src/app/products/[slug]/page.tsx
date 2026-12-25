@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { Packs } from "@/components/packs";
+import { PhotoCredit } from "@/components/photo-credit";
 import { categories, getCategory } from "@/lib/categories";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
@@ -43,7 +44,10 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
             <p className="mt-6 max-w-[46ch] text-lg">{c.intro}</p>
             <Link href="/contact" className="btn mt-8">Contact us</Link>
           </div>
-          <Image src={c.image} alt={c.alt} preload placeholder="blur" sizes="(min-width: 1024px) 54vw, 100vw" className="aspect-[6/5] w-full rounded-[4px] object-cover" />
+          <div>
+            <Image src={c.image} alt={c.alt} preload placeholder="blur" sizes="(min-width: 1024px) 54vw, 100vw" className="aspect-[6/5] w-full rounded-[4px] object-cover" />
+            {c.credit && <p className="mt-2"><PhotoCredit credit={c.credit} /></p>}
+          </div>
         </div>
       </div>
 

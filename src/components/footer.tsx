@@ -37,10 +37,7 @@ export function Footer() {
             <p className="mt-2 max-w-[28ch]">{site.address}</p>
           </address>
         </div>
-        <p className="wrap flex flex-wrap justify-between gap-4 border-t border-white/15 py-6 text-sm">
-          <span>© {site.name}, Lahore</span>
-          <Link className="underline underline-offset-4 hover:text-white" href="/photo-credits">Photo credits</Link>
-        </p>
+        <p className="wrap border-t border-white/15 py-6 text-sm">© {site.name}, Lahore</p>
       </div>
     </footer>
   );
