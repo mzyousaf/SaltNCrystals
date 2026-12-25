@@ -23,19 +23,19 @@ export default function Contact() {
         </Suspense>
         <address className="space-y-7 self-start not-italic">
           <div>
-            <h2 className="text-2xl">Email</h2>
+            <h2 className="text-lg">Email</h2>
             <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           {["Telephone", "Mobile"].map((label) => (
             <div key={label}>
-              <h2 className="text-2xl">{label}</h2>
+              <h2 className="text-lg">{label}</h2>
               {site.phones.filter((p) => p.label === label).map((p) => (
                 <p key={p.href}><a className="link" href={p.href}>{p.display}</a></p>
               ))}
             </div>
           ))}
           <div>
-            <h2 className="text-2xl">Address</h2>
+            <h2 className="text-lg">Address</h2>
             <p className="max-w-[24ch]">{site.address}</p>
           </div>
         </address>

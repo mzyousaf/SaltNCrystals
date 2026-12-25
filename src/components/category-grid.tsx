@@ -14,10 +14,10 @@ const frame = ["aspect-square md:aspect-auto md:min-h-0 md:flex-1", "aspect-[16/
 
 export function CategoryGrid({ as: H = "h3" }: { as?: "h2" | "h3" }) {
   return (
-    <ul className="grid gap-x-6 gap-y-11 md:grid-cols-12">
+    <ul className="grid gap-x-6 gap-y-10 md:grid-cols-12">
       {categories.map((c, i) => (
         <li key={c.slug} className={`relative flex flex-col ${cell[i]}`}>
-          <div className={`relative w-full overflow-hidden rounded-lg bg-sky ${frame[i]}`}>
+          <div className={`relative w-full overflow-hidden rounded-[4px] bg-mist ${frame[i]}`}>
             <Image
               src={c.image}
               alt={c.alt}
@@ -27,8 +27,8 @@ export function CategoryGrid({ as: H = "h3" }: { as?: "h2" | "h3" }) {
               className="object-cover"
             />
           </div>
-          <H className="mt-4 text-3xl">
-            <Link href={`/products/${c.slug}`} className="decoration-orange decoration-[3px] underline-offset-[6px] after:absolute after:inset-0 hover:underline">
+          <H className="mt-4 text-xl">
+            <Link href={`/products/${c.slug}`} className="decoration-orange decoration-2 underline-offset-[6px] after:absolute after:inset-0 hover:underline">
               {c.name}
             </Link>
           </H>

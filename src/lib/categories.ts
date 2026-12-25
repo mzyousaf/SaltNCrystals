@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
-import packs from "@/images/packs.jpg";
-import lick from "@/images/lick.jpg";
-import lamp from "@/images/lamp.jpg";
+import edible from "@/images/edible.jpg";
+import licks from "@/images/licks.jpg";
+import decor from "@/images/decor.jpg";
 import rock from "@/images/rock.jpg";
 import tiles from "@/images/tiles.jpg";
 
@@ -23,8 +23,8 @@ export const categories: Category[] = [
     summary: "Fine, crushed and whole-crystal pink salt, packed for the kitchen and the shelf.",
     intro:
       "Himalayan pink salt for cooking, seasoning and retail. Choose the grain, then choose how it is packed: our own branded packs, bulk, or your label.",
-    image: packs,
-    alt: "Salt N Crystals 400gm zipper pouch and 200gm glass bottle of pink salt",
+    image: edible,
+    alt: "Pink salt rock with loose pink salt crystals and green leaves",
     options: [
       { name: "Fine pink salt", detail: "Ground salt for cooking, table use and retail packs." },
       { name: "Crushed pink salt", detail: "Crushed to the grain size you need, subject to availability." },
@@ -40,8 +40,8 @@ export const categories: Category[] = [
     summary: "Solid pink salt licks for livestock and horses.",
     intro:
       "Solid Himalayan salt that animals can lick as they need it, in the stable, the shed or the field.",
-    image: lick,
-    alt: "Two pink salt licks, the larger one hung on a rope",
+    image: licks,
+    alt: "Pile of pink salt licks, each drilled through the middle",
     options: [
       { name: "Rope-hung licks", detail: "Drilled and roped so they can hang at the right height." },
       { name: "Loose licks", detail: "Solid pieces to place in a trough or holder." },
@@ -54,8 +54,8 @@ export const categories: Category[] = [
     summary: "Salt lamps and candle holders with a warm amber glow.",
     intro:
       "Pieces shaped from natural pink salt. The colour and veining come from the rock, so no two are exactly alike.",
-    image: lamp,
-    alt: "Glowing salt lamp on a wooden base beside a salt candle holder",
+    image: decor,
+    alt: "Heart-shaped pink salt candle holder with a lit tealight",
     options: [
       { name: "Salt lamps", detail: "Natural salt on a wooden base, lit from inside." },
       { name: "Candle holders", detail: "Salt pieces hollowed to hold a tealight." },
@@ -69,7 +69,7 @@ export const categories: Category[] = [
     intro:
       "Natural rock salt in solid pieces, for processing, carving, display or resale.",
     image: rock,
-    alt: "Large pink rock salt boulder with smaller chunks around it",
+    alt: "Piece of raw Himalayan rock salt on a white background",
     options: [
       { name: "Large rocks", detail: "Solid pieces for carving, cutting or display." },
       { name: "Chunks", detail: "Smaller broken pieces supplied by weight." },
@@ -83,7 +83,7 @@ export const categories: Category[] = [
     intro:
       "Pink salt cut into tiles and bricks for feature walls, salt rooms and interiors.",
     image: tiles,
-    alt: "Pink salt brick wall with stacked salt tiles in front",
+    alt: "Wall of salt bricks lit from behind",
     options: [
       { name: "Tiles", detail: "Flat pieces cut to size." },
       { name: "Bricks", detail: "Thicker blocks for building up a wall." },

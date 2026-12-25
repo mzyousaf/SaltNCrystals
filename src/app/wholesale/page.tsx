@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Packs } from "@/components/packs";
 import { PageHead } from "@/components/page-head";
 import { QuoteBand } from "@/components/quote-band";
-import pouch from "@/images/pouch.webp";
-import jar from "@/images/jar.webp";
 
 export const metadata: Metadata = {
   title: "Wholesale and export",
@@ -28,16 +26,13 @@ export default function Wholesale() {
       <div className="wrap grid items-center gap-14 pb-24 pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
         <dl>
           {services.map(([t, d]) => (
-            <div key={t} className="grid gap-1 border-t border-[#c9d9ec] py-6 sm:grid-cols-[15rem_1fr] sm:gap-6">
-              <dt className="font-display text-2xl font-bold leading-tight text-navy">{t}</dt>
+            <div key={t} className="grid gap-1 border-t border-line py-6 sm:grid-cols-[15rem_1fr] sm:gap-6">
+              <dt className="text-lg font-semibold leading-snug text-navy">{t}</dt>
               <dd>{d}</dd>
             </div>
           ))}
         </dl>
-        <div className="flex items-end justify-center gap-4 rounded-lg bg-linear-to-b from-[#8fcbf8] to-salt px-8 pb-10 pt-14">
-          <Image src={pouch} alt="Salt N Crystals 400gm zipper pouch" sizes="260px" className="w-[56%] max-w-64 drop-shadow-[0_14px_12px_rgb(90_30_20/.35)]" />
-          <Image src={jar} alt="Salt N Crystals 200gm bottle" sizes="130px" className="w-[28%] max-w-32 drop-shadow-[0_14px_12px_rgb(90_30_20/.35)]" />
-        </div>
+        <Packs />
       </div>
       <section className="bg-navy text-white">
         <div className="wrap band grid gap-10 lg:grid-cols-2 lg:gap-20">
