@@ -125,7 +125,7 @@ export const categories: Category[] = [
     intro:
       "Pink salt cut into tiles and bricks for feature walls, salt rooms and interiors.",
     image: tiles,
-    alt: "Wall of square pink salt tiles lit from behind",
+    alt: "Stacked Himalayan salt bricks glowing amber, lit from behind",
     options: [
       { name: "Tiles", detail: "Flat pieces cut to size." },
       { name: "Bricks", detail: "Thicker blocks for building up a wall." },
