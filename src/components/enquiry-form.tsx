@@ -41,7 +41,7 @@ export function EnquiryForm({ products }: Props) {
     }
   }
 
-  const label = "mb-1.5 block font-bold text-navy";
+  const label = "mb-1.5 block font-medium text-navy";
   return (
     <form onSubmit={onSubmit} className="grid gap-6 sm:grid-cols-2">
       <div>
@@ -72,19 +72,19 @@ export function EnquiryForm({ products }: Props) {
       <div className="sm:col-span-2">
         <label htmlFor="message" className={label}>Details</label>
         <textarea id="message" name="message" required rows={5} maxLength={1500} aria-describedby="message-hint" className="field" />
-        <p id="message-hint" className="mt-1.5 text-base">Grain or piece size, packaging, and anything else we should know.</p>
+        <p id="message-hint" className="mt-1.5 text-sm">Grain or piece size, packaging, and anything else we should know.</p>
       </div>
       <div className="sm:col-span-2">
         <button type="submit" className="btn">Write the email</button>
-        <p className="mt-3 text-base">This opens your email app with the message filled in, ready to send.</p>
+        <p className="mt-3 text-sm">This opens your email app with the message filled in, ready to send.</p>
       </div>
       <div role="status" className="sm:col-span-2">
         {draft && (
-          <div className="rounded-lg bg-sky p-6">
+          <div className="rounded-[4px] bg-mist p-6">
             <p>
               If your email app didn’t open, copy the message and send it to <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
-            <pre className="my-4 whitespace-pre-wrap break-words font-sans text-base text-navy">{draft}</pre>
+            <pre className="my-4 whitespace-pre-wrap break-words font-sans text-sm text-navy">{draft}</pre>
             <button type="button" onClick={copy} className="link cursor-pointer">{copied ? "Copied" : "Copy message"}</button>
           </div>
         )}

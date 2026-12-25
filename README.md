@@ -11,8 +11,10 @@ npm run dev
 - `src/lib/categories.ts`: the five product categories and their text
 - `src/images/`: all pictures
 
-`packs.jpg`, `pouch.webp`, `jar.webp` and the logos come from the company's own artwork.
-`lick.jpg`, `lamp.jpg`, `rock.jpg`, `tiles.jpg`, the `grain-*` images and `mountain.webp` are
-3D illustrations. Two unreadable mobile numbers were retouched out of the pouch artwork. To use real product photos, replace the files and keep the same names.
+`hero.jpg`, `edible.jpg`, `pouch.webp`, `jar.webp` and the logos come from the company's own
+artwork, enlarged with Real-ESRGAN. Mobile numbers that were garbled in the pouch artwork were
+retouched out. The other photos are from Wikimedia Commons under CC BY-SA licences: keep
+`photoCredits` in `src/lib/site.ts` in step with them. To use your own photos, replace the files,
+keep the same names, and remove the matching credit.
 
 The enquiry form opens the visitor's email app; it does not send mail from a server.

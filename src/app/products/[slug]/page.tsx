@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Packs } from "@/components/packs";
 import { categories, getCategory } from "@/lib/categories";
 
 // Only the slugs below exist; anything else is a real 404.
@@ -25,32 +26,32 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
 
   return (
     <>
-      <div className="bg-linear-to-b from-[#c3e2fa] to-white">
+      <div>
         <div className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 lg:pt-12">
           <div>
             <Link href="/products" className="link">All products</Link>
             <h1 className="h-page mt-6">{c.name}</h1>
-            <p className="mt-6 max-w-[46ch] text-xl sm:text-2xl sm:leading-normal">{c.intro}</p>
+            <p className="mt-6 max-w-[46ch] text-lg">{c.intro}</p>
             <Link href={`/contact?product=${c.slug}`} className="btn mt-8">Request a quote</Link>
           </div>
-          <Image src={c.image} alt={c.alt} preload placeholder="blur" sizes="(min-width: 1024px) 54vw, 100vw" className="aspect-[6/5] w-full rounded-lg object-cover" />
+          <Image src={c.image} alt={c.alt} preload placeholder="blur" sizes="(min-width: 1024px) 54vw, 100vw" className="aspect-[6/5] w-full rounded-[4px] object-cover" />
         </div>
       </div>
 
       <div className="wrap grid gap-14 pb-24 pt-8 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
         <section>
-          <h2 className="text-4xl">What you can order</h2>
+          <h2 className="text-2xl">What you can order</h2>
           <dl className="mt-6">
             {c.options.map((o) => (
-              <div key={o.name} className="grid gap-1 border-t border-[#c9d9ec] py-5 sm:grid-cols-[15rem_1fr] sm:gap-6">
-                <dt className="font-display text-2xl font-bold leading-tight text-navy">{o.name}</dt>
+              <div key={o.name} className="grid gap-1 border-t border-line py-5 sm:grid-cols-[15rem_1fr] sm:gap-6">
+                <dt className="text-lg font-semibold leading-snug text-navy">{o.name}</dt>
                 <dd>{o.detail}</dd>
               </div>
             ))}
           </dl>
         </section>
-        <section className="self-start rounded-lg bg-sky p-8">
-          <h2 className="text-3xl">Include in your enquiry</h2>
+        <section className="self-start rounded-[4px] bg-mist p-8">
+          <h2 className="text-xl">Include in your enquiry</h2>
           <ul className="mt-4 list-disc space-y-1.5 pl-5 marker:text-orange">
             {c.enquiry.map((e) => <li key={e}>{e}</li>)}
           </ul>
@@ -58,8 +59,10 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
         </section>
       </div>
 
+      {c.slug === "edible-salt" && <div className="wrap pb-20"><Packs /></div>}
+
       <nav aria-label="Other products" className="wrap pb-20">
-        <h2 className="text-3xl">Other products</h2>
+        <h2 className="text-xl">Other products</h2>
         <ul className="mt-4 flex flex-wrap gap-x-9 gap-y-3">
           {categories.filter((o) => o.slug !== c.slug).map((o) => (
             <li key={o.slug}><Link href={`/products/${o.slug}`} className="link">{o.name}</Link></li>
