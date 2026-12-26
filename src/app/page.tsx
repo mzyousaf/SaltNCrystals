@@ -3,7 +3,7 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { CategoryGrid } from "@/components/category-grid";
-import { Packs } from "@/components/packs";
+import { PackCards } from "@/components/pack-cards";
 import { QuoteBand } from "@/components/quote-band";
 import hero from "@/images/hero.jpg";
 import heroDark from "@/images/hero-dark.webp";
@@ -47,23 +47,26 @@ export default function Home() {
         <div aria-hidden className="absolute inset-0 hidden bg-linear-to-r from-page/90 via-page/65 via-35% to-transparent to-65% dark:sm:max-lg:block" />
       </section>
 
-      <section className="wrap pb-[clamp(3rem,8vw,7rem)] pt-6 lg:pt-14">
+      <div className="pt-6 lg:pt-14"><PackCards /></div>
+
+      <section className="wrap band">
         <h2 className="h-section">Our products</h2>
         <div className="mt-6 md:mt-10"><CategoryGrid /></div>
       </section>
 
-      <section className="wrap pb-[clamp(3rem,8vw,7rem)] grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <h2 className="h-section">Retail packs, bulk or your own label</h2>
-          <p className="mt-5 max-w-[50ch] text-lg">
-            We supply importers, distributors, retailers and food businesses, and coordinate export from Lahore.
-          </p>
-          <Link href="/wholesale" className="btn mt-8">Wholesale and export</Link>
+      <section className="bg-mist">
+        <div className="wrap band grid gap-5 lg:grid-cols-2 lg:gap-20">
+          <h2 className="h-section max-w-[16ch]">Bulk supply or your own label</h2>
+          <div>
+            <p className="max-w-[50ch] text-lg">
+              We supply importers, distributors, retailers and food businesses, and coordinate export from Lahore.
+            </p>
+            <Link href="/wholesale" className="btn mt-6 lg:mt-8">Wholesale and export</Link>
+          </div>
         </div>
-        <Packs />
       </section>
 
-      <div className="border-t border-line"><QuoteBand /></div>
+      <QuoteBand />
     </>
   );
 }

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { Packs } from "@/components/packs";
+import { PackCards } from "@/components/pack-cards";
 import { PhotoCredit } from "@/components/photo-credit";
 import { categories, getCategory } from "@/lib/categories";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
@@ -72,7 +72,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
         </section>
       </div>
 
-      {c.slug === "edible-salt" && <div className="wrap pb-14 lg:pb-20"><Packs /></div>}
+      {c.slug === "edible-salt" && <div className="pb-14 lg:pb-20"><PackCards linked={false} /></div>}
 
       <nav aria-label="Other products" className="wrap pb-14 lg:pb-20">
         <h2 className="text-xl">Other products</h2>

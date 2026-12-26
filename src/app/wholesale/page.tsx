@@ -7,12 +7,12 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta(
   "/wholesale",
   "Wholesale and export of Himalayan pink salt",
-  "Bulk Himalayan pink salt, retail-ready packs, private-label packaging and export coordination from Lahore, Pakistan.",
+  "Bulk Himalayan pink salt, branded packs, private-label packaging and export coordination from Lahore, Pakistan.",
 );
 
 const services = [
   ["Bulk supply", "Pink salt in the grain or piece size you specify, subject to capacity."],
-  ["Retail-ready packs", "Salt N Crystals branded pouches and bottles, ready for the shelf."],
+  ["Branded packs", "Salt N Crystals pouches and bottles, ready for the shelf."],
   ["Private label", "Your brand on the pack, subject to technical, regulatory and order requirements."],
   ["Custom packaging", "Formats and labels adapted to your market."],
   ["Export coordination", "We work with you on the details your destination needs."],

@@ -34,10 +34,10 @@ export const categories: Category[] = [
     image: edible,
     alt: "Pink salt rock with loose pink salt crystals and green leaves",
     options: [
-      { name: "Fine pink salt", detail: "Ground salt for cooking, table use and retail packs." },
+      { name: "Fine pink salt", detail: "Ground salt for cooking, table use and packs." },
       { name: "Crushed pink salt", detail: "Crushed to the grain size you need, subject to availability." },
       { name: "Natural salt crystals", detail: "Whole crystals for culinary and decorative use." },
-      { name: "400gm zipper pouch", detail: "Resealable retail pouch in Salt N Crystals branding." },
+      { name: "400gm zipper pouch", detail: "Resealable pouch in Salt N Crystals branding." },
       { name: "200gm bottle", detail: "Glass bottle with a black cap, ready for the shelf." },
     ],
     enquiry: ["Grain size", "Pack format and weight", "Quantity", "Destination country"],
