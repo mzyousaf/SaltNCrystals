@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CategoryGrid } from "@/components/category-grid";
+import { PackCards } from "@/components/pack-cards";
 import { PageHead } from "@/components/page-head";
 import { QuoteBand } from "@/components/quote-band";
 import { pageMeta } from "@/lib/seo";
@@ -16,7 +17,11 @@ export default function Products() {
       <PageHead title="Pink salt products">
         Everything we supply starts as natural Himalayan pink salt. Grades, sizes and packs are confirmed for each order.
       </PageHead>
-      <div className="wrap pb-8 pt-4"><CategoryGrid as="h2" /></div>
+      <PackCards />
+      <section className="wrap pb-8 pt-[clamp(3rem,8vw,7rem)]">
+        <h2 className="h-section">All pink salt products</h2>
+        <div className="mt-6 md:mt-10"><CategoryGrid /></div>
+      </section>
       <QuoteBand />
     </>
   );

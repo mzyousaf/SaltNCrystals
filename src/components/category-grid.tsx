@@ -12,7 +12,7 @@ const cell = [
 ];
 const frame = ["aspect-[5/4] md:aspect-auto md:min-h-0 md:flex-1", "aspect-square md:aspect-[16/10]", "aspect-square md:aspect-[16/10]", "aspect-square md:aspect-[16/11]", "aspect-square md:aspect-auto md:min-h-0 md:flex-1"];
 
-export function CategoryGrid({ as: H = "h3" }: { as?: "h2" | "h3" }) {
+export function CategoryGrid() {
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-12 md:gap-x-6 md:gap-y-10">
       {categories.map((c, i) => (
@@ -27,11 +27,11 @@ export function CategoryGrid({ as: H = "h3" }: { as?: "h2" | "h3" }) {
               className="object-cover"
             />
           </div>
-          <H className="mt-3 text-lg md:mt-4 md:text-xl">
+          <h3 className="mt-3 text-lg md:mt-4 md:text-xl">
             <Link href={`/products/${c.slug}`} className="decoration-orange decoration-2 underline-offset-[6px] after:absolute after:inset-0 hover:underline">
               {c.name}
             </Link>
-          </H>
+          </h3>
           <p className={`mt-1 max-w-[46ch] ${i ? "text-[0.95rem] leading-snug md:text-[1em] md:leading-[inherit]" : ""}`}>{c.summary}</p>
         </li>
       ))}
