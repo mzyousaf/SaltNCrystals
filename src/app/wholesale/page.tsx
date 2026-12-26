@@ -24,21 +24,21 @@ export default function Wholesale() {
       <PageHead title="Wholesale and export from Lahore">
         We’re looking for long-term supply relationships with importers, distributors, retailers, food businesses and private-label brands.
       </PageHead>
-      <div className="wrap grid items-center gap-14 pb-24 pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <div className="wrap grid items-center gap-10 pb-14 pt-2 lg:pb-24 lg:pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
         <dl>
           {services.map(([t, d]) => (
-            <div key={t} className="grid gap-1 border-t border-line py-6 sm:grid-cols-[15rem_1fr] sm:gap-6">
-              <dt className="text-lg font-semibold leading-snug text-navy">{t}</dt>
+            <div key={t} className="grid gap-1 border-t border-line py-5 sm:grid-cols-[15rem_1fr] sm:gap-6">
+              <dt className="text-lg font-semibold leading-snug text-head">{t}</dt>
               <dd>{d}</dd>
             </div>
           ))}
         </dl>
         <Packs />
       </div>
-      <section className="bg-navy text-white">
+      <section className="bg-deep text-white">
         <div className="wrap band grid gap-10 lg:grid-cols-2 lg:gap-20">
           <h2 className="h-section max-w-[14ch] text-white">How we approach quality</h2>
-          <div className="max-w-[58ch] space-y-5 text-xl">
+          <div className="max-w-[58ch] space-y-5 text-lg lg:text-xl">
             <p>We put consistency first: suitable raw material, appropriate processing, hygienic handling and sound packaging.</p>
             <p>Our approach covers supplier and raw-material checks, product grading and batch identification, with product testing where you or your destination market require it.</p>
             <p>Ingredients, net weight, storage and nutrition details on the label are finalised against the verified specification and your market’s rules.</p>

@@ -39,30 +39,30 @@ export default function About() {
           <PhotoCredit credit={tunnelCredit} />
         </p>
       </div>
-      <div className="wrap band grid gap-12 md:grid-cols-2 md:gap-20">
+      <div className="wrap band grid gap-9 md:grid-cols-2 md:gap-20">
         <section>
           <h2 className="text-2xl">Our vision</h2>
-          <p className="mt-4 max-w-[48ch] text-xl">To become a trusted international name in Himalayan pink salt, proudly representing Pakistan’s natural mineral resources.</p>
+          <p className="mt-4 max-w-[48ch] text-lg lg:text-xl">To become a trusted international name in Himalayan pink salt, proudly representing Pakistan’s natural mineral resources.</p>
         </section>
         <section>
           <h2 className="text-2xl">Our mission</h2>
-          <p className="mt-4 max-w-[48ch] text-xl">To supply natural salt products through responsible sourcing, suitable processing, professional packaging, quality assurance and long-term business relationships.</p>
+          <p className="mt-4 max-w-[48ch] text-lg lg:text-xl">To supply natural salt products through responsible sourcing, suitable processing, professional packaging, quality assurance and long-term business relationships.</p>
         </section>
       </div>
       <section className="bg-mist">
         <div className="wrap band grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="h-section">What we work by</h2>
-          <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+          <dl className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
             {values.map(([t, d]) => (
               <div key={t}>
-                <dt className="text-lg font-semibold text-navy">{t}</dt>
+                <dt className="text-lg font-semibold text-head">{t}</dt>
                 <dd className="mt-1">{d}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
-      <section className="wrap pt-[clamp(4rem,9vw,7.5rem)]">
+      <section className="wrap pt-[clamp(3rem,9vw,7.5rem)]">
         <h2 className="text-2xl">Business structure</h2>
         <p className="mt-4 max-w-[60ch]">Salt N Crystals is the trading name of a sole proprietorship based in Lahore, Pakistan.</p>
       </section>

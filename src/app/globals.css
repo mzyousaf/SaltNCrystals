@@ -4,21 +4,54 @@
   --font-sans: var(--font-hanken);
 }
 
+/* Colours by role. The dark set follows the visitor's device setting. */
+:root {
+  color-scheme: light dark;
+  --page: #fff;
+  --head: #0b2350;
+  --ink: #46536b;
+  --mist: #f3f5f8;
+  --line: #dbe1ea;
+  --deep: #0b2350;
+  --button: #0b2350;
+  --button-hover: #17397b;
+  --button-text: #fff;
+  --underline: #9aa9c2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a1222;
+    --head: #f1f4fa;
+    --ink: #b4c0d4;
+    --mist: #141f35;
+    --line: #2a3853;
+    --deep: #101c36;
+    --button: #f1f4fa;
+    --button-hover: #d3dcec;
+    --button-text: #0b2350;
+    --underline: #5f7093;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-head: var(--head);
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-deep: var(--deep);
+}
 @theme {
-  --color-navy: #0b2350;
-  --color-ink: #46536b;
-  --color-mist: #f3f5f8;
-  --color-line: #dbe1ea;
   --color-orange: #f07a05;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { background: #fff; color: var(--color-ink); font-size: 1.0625rem; line-height: 1.65; }
-  h1, h2, h3 { color: var(--color-navy); font-weight: 600; line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
+  body { background: var(--page); color: var(--ink); font-size: 1.0625rem; line-height: 1.65; }
+  h1, h2, h3 { color: var(--head); font-weight: 600; line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
-  ::selection { background: var(--color-navy); color: #fff; }
+  ::selection { background: var(--button); color: var(--button-text); }
 }
 
 @utility wrap {
@@ -27,7 +60,7 @@
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
-@utility band { padding-block: clamp(4rem, 8vw, 7rem); }
+@utility band { padding-block: clamp(3rem, 8vw, 7rem); }
 @utility h-page { font-size: clamp(2.25rem, 4.6vw, 3.6rem); }
 @utility h-section { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
 @utility btn {
@@ -37,24 +70,19 @@
   min-height: 3rem;
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
-  background: var(--color-navy);
-  color: #fff;
+  background: var(--button);
+  color: var(--button-text);
   font-size: 1rem;
   font-weight: 500;
   transition: background-color 0.15s;
-  &:hover { background: #17397b; }
-}
-@utility btn-light {
-  background: #fff;
-  color: var(--color-navy);
-  &:hover { background: #e3e9f3; }
+  &:hover { background: var(--button-hover); }
 }
 @utility link {
-  color: var(--color-navy);
+  color: var(--head);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: #9aa9c2;
+  text-decoration-color: var(--underline);
   text-underline-offset: 0.35em;
   &:hover { text-decoration-color: var(--color-orange); }
 }
