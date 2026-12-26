@@ -11,7 +11,7 @@ npm run dev
 - `src/lib/categories.ts`: the five product categories and their text
 - `src/images/`: all pictures
 
-`hero.jpg`, `edible.jpg`, `pouch.webp`, `jar.webp` and the logos come from the company's own
+`hero.jpg`, `hero-dark.webp` (shown when a device is in dark mode), `edible.jpg`, `pouch.webp`, `jar.webp` and the logos come from the company's own
 artwork, enlarged with Real-ESRGAN. Mobile numbers that were garbled in the pouch artwork were
 retouched out. `tiles.jpg` is from picjumbo and needs
 no credit. The lick, decor, rock and mine photos are from Wikimedia Commons under CC BY-SA

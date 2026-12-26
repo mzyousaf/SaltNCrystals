@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/images/logo.png";
+import logoWhite from "@/images/logo-white.png";
 import { nav } from "@/lib/site";
 
 export function Header() {
@@ -32,7 +33,7 @@ export function Header() {
           href={href}
           aria-current={active ? "page" : undefined}
           onClick={() => setOpen(false)}
-          className={`block py-3 font-medium text-navy underline-offset-8 decoration-orange decoration-2 hover:underline lg:py-2 ${active ? "underline" : ""}`}
+          className={`block py-4 font-medium text-head underline-offset-8 decoration-orange decoration-2 hover:underline lg:py-2 ${active ? "underline" : ""}`}
         >
           {label}
         </Link>
@@ -41,10 +42,11 @@ export function Header() {
   });
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-line">
-      <div className="wrap flex h-20 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 bg-page border-b border-line">
+      <div className="wrap flex h-16 items-center lg:h-20 justify-between gap-6">
         <Link href="/" aria-label="Salt N Crystals home" onClick={() => setOpen(false)}>
-          <Image src={logo} alt="" preload className="h-14 w-auto" sizes="120px" />
+          <Image src={logo} alt="" loading="eager" className="h-12 w-auto dark:hidden lg:h-14" sizes="120px" />
+          <Image src={logoWhite} alt="" className="hidden h-12 w-auto dark:block lg:h-14" sizes="120px" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-9">{links}</ul>
@@ -56,13 +58,13 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(!open)}
-          className="min-h-11 rounded-[4px] border border-navy px-4 font-medium text-navy lg:hidden"
+          className="min-h-11 rounded-[4px] border border-head px-4 font-medium text-head lg:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-line bg-white lg:hidden">
-        <ul className="wrap py-4 text-lg">{links}</ul>
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-page lg:hidden">
+        <ul className="wrap divide-y divide-line py-2 text-xl">{links}</ul>
         <div className="wrap pb-6">
           <Link href="/contact" onClick={() => setOpen(false)} className="btn w-full">Contact us</Link>
         </div>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { CategoryGrid } from "@/components/category-grid";
 import { Packs } from "@/components/packs";
 import { QuoteBand } from "@/components/quote-band";
 import hero from "@/images/hero.jpg";
+import heroDark from "@/images/hero-dark.webp";
 import { organizationJsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -16,24 +17,32 @@ export const metadata: Metadata = {
   title: { absolute: homeTitle },
 };
 
+// The browser downloads only the version that matches the device's colour setting.
+const heroImage = { alt: "Mountain of pink salt crystals under a blue sky", sizes: "(min-width: 1024px) 100vw, 210vw" };
+const { props: light } = getImageProps({ ...heroImage, src: hero, loading: "eager", fetchPriority: "high" });
+const { props: dark } = getImageProps({ ...heroImage, src: heroDark });
+
 export default function Home() {
   return (
     <>
       <JsonLd data={organizationJsonLd} />
       <section className="relative">
-        <div className="wrap pb-6 pt-12 lg:absolute lg:inset-x-0 lg:top-[3.4vw] lg:z-10 lg:py-0">
+        <div className="wrap pb-6 pt-8 lg:absolute lg:inset-x-0 lg:top-[3.4vw] lg:z-10 lg:py-0">
           <h1 className="max-w-[12ch] text-[clamp(2.5rem,4.2vw,6rem)] leading-[1.06]">Himalayan pink salt from Pakistan</h1>
-          <Link href="/products" className="btn mt-6 lg:mt-[1.6vw]">View products</Link>
+          <Link href="/products" className="btn mt-5 lg:mt-[1.6vw]">View products</Link>
         </div>
-        <Image src={hero} alt="Mountain of pink salt crystals under a blue sky" preload sizes="(min-width: 1024px) 100vw, 190vw" className="aspect-[8/5] w-full object-cover object-right lg:aspect-auto" />
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcSet={dark.srcSet} sizes={dark.sizes} />
+          <img {...light} alt={heroImage.alt} className="aspect-[4/3] w-full object-cover object-right sm:aspect-[8/5] lg:aspect-auto" />
+        </picture>
       </section>
 
-      <section className="wrap pb-[clamp(4rem,8vw,7rem)] pt-10 lg:pt-14">
+      <section className="wrap pb-[clamp(3rem,8vw,7rem)] pt-6 lg:pt-14">
         <h2 className="h-section">Our products</h2>
-        <div className="mt-10"><CategoryGrid /></div>
+        <div className="mt-6 md:mt-10"><CategoryGrid /></div>
       </section>
 
-      <section className="wrap pb-[clamp(4rem,8vw,7rem)] grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <section className="wrap pb-[clamp(3rem,8vw,7rem)] grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2 className="h-section">Retail packs, bulk or your own label</h2>
           <p className="mt-5 max-w-[50ch] text-lg">
