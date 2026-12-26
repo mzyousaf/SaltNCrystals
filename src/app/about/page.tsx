@@ -33,11 +33,11 @@ export default function About() {
         Salt N Crystals sources, processes, packs and supplies natural Himalayan pink salt for customers in Pakistan and abroad.
       </PageHead>
       <div className="wrap">
-        <Image src={tunnel} alt="Lit walkway through the Khewra salt mine in Punjab, Pakistan" preload placeholder="blur" sizes="(min-width: 1280px) 1184px, 100vw" className="aspect-[16/9] w-full rounded-[4px] object-cover lg:aspect-[21/9]" />
-        <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 text-sm">
-          <span>Khewra salt mine, Punjab, Pakistan</span>
+        <div className="relative">
+          <Image src={tunnel} alt="Lit walkway through the Khewra salt mine in Punjab, Pakistan" preload placeholder="blur" sizes="(min-width: 1280px) 1184px, 100vw" className="aspect-[16/9] w-full rounded-[4px] object-cover lg:aspect-[21/9]" />
           <PhotoCredit credit={tunnelCredit} />
-        </p>
+        </div>
+        <p className="mt-3 text-sm">Khewra salt mine, Punjab, Pakistan</p>
       </div>
       <div className="wrap band grid gap-9 md:grid-cols-2 md:gap-20">
         <section>

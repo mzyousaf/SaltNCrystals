@@ -44,9 +44,9 @@ export default async function CategoryPage({ params }: PageProps<"/products/[slu
             <p className="mt-4 max-w-[46ch] text-lg lg:mt-6">{c.intro}</p>
             <Link href="/contact" className="btn mt-6 lg:mt-8">Contact us</Link>
           </div>
-          <div>
+          <div className="relative">
             <Image src={c.image} alt={c.alt} preload placeholder="blur" sizes="(min-width: 1024px) 54vw, 100vw" className="aspect-[6/5] w-full rounded-[4px] object-cover" />
-            {c.credit && <p className="mt-2"><PhotoCredit credit={c.credit} /></p>}
+            {c.credit && <PhotoCredit credit={c.credit} />}
           </div>
         </div>
       </div>
