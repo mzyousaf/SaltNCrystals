@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/images/logo.png";
-import logoWhite from "@/images/logo-white.png";
 import { nav } from "@/lib/site";
 
 export function Header() {
@@ -45,8 +44,7 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-page border-b border-line">
       <div className="wrap flex h-16 items-center lg:h-20 justify-between gap-6">
         <Link href="/" aria-label="Salt N Crystals home" onClick={() => setOpen(false)}>
-          <Image src={logo} alt="" loading="eager" className="h-12 w-auto dark:hidden lg:h-14" sizes="120px" />
-          <Image src={logoWhite} alt="" className="hidden h-12 w-auto dark:block lg:h-14" sizes="120px" />
+          <Image src={logo} alt="" loading="eager" className="h-12 w-auto lg:h-14" sizes="120px" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-9">{links}</ul>

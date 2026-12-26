@@ -4,9 +4,9 @@
   --font-sans: var(--font-hanken);
 }
 
-/* Colours by role. The dark set follows the visitor's device setting. */
+/* Colours by role. The site always uses its light look, also on devices in dark mode. */
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --page: #fff;
   --head: #0b2350;
   --ink: #46536b;
@@ -18,21 +18,6 @@
   --button-text: #fff;
   --underline: #9aa9c2;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0a1222;
-    --head: #f1f4fa;
-    --ink: #b4c0d4;
-    --mist: #141f35;
-    --line: #2a3853;
-    --deep: #101c36;
-    --button: #f1f4fa;
-    --button-hover: #d3dcec;
-    --button-text: #0b2350;
-    --underline: #5f7093;
-  }
-}
-
 @theme inline {
   --color-page: var(--page);
   --color-head: var(--head);
